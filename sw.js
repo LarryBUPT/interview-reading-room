@@ -1,4 +1,4 @@
-const CACHE_VERSION = "f0533014f76e443ec4f1";
+const CACHE_VERSION = "28382640002f7c0f1e4c";
 const APP_ROOT = new URL("./", self.location.href);
 const CACHE_PREFIX = "java-ai-reader:" + APP_ROOT.pathname + ":";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
