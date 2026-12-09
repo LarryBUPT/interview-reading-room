@@ -138,15 +138,21 @@ window.startReader = function startReader(catalog, vault) {
       const answer = document.createElement("div");
       answer.className = "question-answer";
       answer.id = id + "--answer";
+      const nodes = [];
       let node = heading.nextSibling;
       const level = Number(heading.tagName[1]);
       while (node && !(node.nodeType === Node.ELEMENT_NODE && /^H[1-6]$/.test(node.tagName)
         && Number(node.tagName[1]) <= level)) {
-        const following = node.nextSibling;
-        answer.append(node);
-        node = following;
+        nodes.push(node);
+        node = node.nextSibling;
       }
-      heading.after(answer);
+      const hasLabel = (el, label) => el?.tagName === "P" && el.firstElementChild?.tagName === "STRONG"
+        && el.firstElementChild.textContent.trim() === label;
+      const first = nodes.findIndex(node => node.nodeType === Node.ELEMENT_NODE);
+      const split = hasLabel(nodes[first], "题目描述")
+        ? nodes.findIndex((node, index) => index > first && hasLabel(node, "核心思路")) : -1;
+      answer.append(...nodes.slice(Math.max(0, split)));
+      (split > 0 ? nodes[split - 1] : heading).after(answer);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "question-toggle";
